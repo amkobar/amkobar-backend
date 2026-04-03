@@ -52,9 +52,10 @@ def format_doc():
 
         elif output_type == 'both':
             pdf_bytes = convert_to_pdf(result_docx)
+            import base64
             return jsonify({
-                'docx': result_docx.hex(),
-                'pdf': pdf_bytes.hex()
+                'docx': base64.b64encode(result_docx).decode('utf-8'),
+                'pdf': base64.b64encode(pdf_bytes).decode('utf-8')
             })
 
     except Exception as e:
